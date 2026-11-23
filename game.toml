@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Guardian's Crusade"
+id = "SLUS-00811"
+players = 1
+exe = "disc/SLUS_008.11"
+disc = "disc/Guardian's Crusade (USA).cue"
+discs = ["disc/Guardian's Crusade (USA).cue"]
+disc_serials = ["SLUS-00811"]
+load_address = "0x80173000"
+entry_pc = "0x801B0EF8"
+text_size = "0x0004D000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Guardian's Crusade (USA).bin"
+cue_name = "Guardian's Crusade (USA).cue"
+boot_exe = "SLUS_008.11"
+known_sizes = [437436720]
+known_md5 = [
+  "b62c6abfd3ea70df6c97cccb81fdc4da",
+]
+known_sha1 = [
+  "d7eda1f08b91721842511348aff58818e12f486b",
+]
+known_crc32 = [
+  "cdc72c62",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Guardian's Crusade Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "1a9f7f4d271cd6035f3cd4dc9c307dbefef9a9c7e45968f7431acccd4d3ae51a"

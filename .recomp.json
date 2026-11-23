@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Guardian's Crusade",
+  "system": "PS1",
+  "type": "recomp",
+  "toolchain": "psxrecomp",
+  "status": "exploring",
+  "project": "guardians-crusade-recomp",
+  "original": {
+    "region": "USA",
+    "serial": "SLUS-00811"
+  }
+}
